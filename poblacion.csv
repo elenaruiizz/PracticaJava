@@ -1,0 +1,4 @@
+tipo;nombrePoblacion;responsable;dias;codigo;fechaNacimiento;peso;sexo;temperatura;observaciones;mutacionX1;mutacionX2;mutacionY
+POBLACION;p1;Elena;22;;;;;;;;;
+RATON;;;;r000;2006-11-23;33;HEMBRA;33.0;;true;true;
+RATON;;;;r001;2001-11-23;22;MACHO;30.0;;true;;false
