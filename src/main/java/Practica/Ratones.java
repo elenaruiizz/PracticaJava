@@ -79,7 +79,7 @@ public class Ratones {
             throw new IllegalArgumentException("No puede ser una fecha futura");
         }
         if (pesoEnGramos<=0){
-            throw new IllegalArgumentException("No puede ser un peso negativo");
+            throw new IllegalArgumentException("No puede ser un peso negativo o igual a 0");
         }
         if(temperaturaCorporal<30||temperaturaCorporal>45||!Float.isFinite(temperaturaCorporal)){
             throw new IllegalArgumentException("La temperatura debe de estar entre 30ºC y 45ªC");
