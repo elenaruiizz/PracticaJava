@@ -1,2 +1,4 @@
 tipo;nombrePoblacion;responsable;dias;codigo;fechaNacimiento;peso;sexo;temperatura;observaciones;mutacionX1;mutacionX2;mutacionY
-POBLACION;poblacion1;Elena;34;;;;;;;;;
+POBLACION;prueba1;Alberto;630;;;;;;;;;
+RATON;;;;r002;2006-02-11;34;MACHO;45.0;Raton enfermo;true;;true
+RATON;;;;r009;2005-11-23;45;HEMBRA;39.0;;true;false;

@@ -64,6 +64,9 @@ public class GestorCSV {
 
     //CARGAR
     public static Poblaciones cargar(String ruta) throws IOException{
+        return cargar(ruta, 0);
+    }
+    public static Poblaciones cargar(String ruta,int diasCorregidos) throws IOException{
         if(ruta==null||ruta.isBlank()){
             throw new IOException("La ruta no puede estar vacia");
         }
@@ -84,7 +87,7 @@ public class GestorCSV {
             if(linea==null){
                 throw new IOException("Falta la fila poblacion");
             }
-            Poblaciones poblacion=leerPoblacion(separar(linea,2),2);
+            Poblaciones poblacion=leerPoblacion(separar(linea,2),2,diasCorregidos);
             int numLinea = 3;
             while ((linea = leerFila(bufferedReader)) != null) {
                 if (!linea.isEmpty()) {          // ignora líneas en blanco
@@ -130,13 +133,18 @@ public class GestorCSV {
     }
     //---------------------------------------
     /** Crea la población a partir de las columnas de la fila POBLACION. */
-    private static Poblaciones leerPoblacion(String[] col, int numLinea) throws IOException {
+    private static Poblaciones leerPoblacion(String[] col, int numLinea, int diasCorregidos) throws IOException {
         if (!col[0].equals("POBLACION")) {
             throw new IOException("Línea " + numLinea + ": se esperaba POBLACION");
         }
         String nombre = col[1];
         String responsable = col[2];
         int dias = Integer.parseInt(col[3]);
+        if (diasCorregidos > 0) {
+            dias = diasCorregidos;                       // el usuario ya dio un valor nuevo
+        } else if (!Poblaciones.diasValidos(dias) && dias >= 1 && dias <= 269) {
+            throw new DiasIncompatiblesException(dias);  // válido en la Entrega 1, no en la 2
+        }
         return new Poblaciones(nombre, responsable, dias);
     }
 

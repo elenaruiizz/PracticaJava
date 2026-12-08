@@ -2,6 +2,7 @@ package Practica;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Comparator;
 
 public class Poblaciones {
 
@@ -19,18 +20,29 @@ public class Poblaciones {
      * Lanzamos excepción si algun dato no es valido
      */
     public Poblaciones (String nombre, String responsable, int diasPermanencia){
-        if(nombre==null||nombre.isBlank()){
+        modificarDatos(nombre, responsable, diasPermanencia);
+    }
+
+    /**
+     * @param dias
+     * @return si los dias son validos o no
+     */
+    public static boolean diasValidos(int dias) {
+        return dias >= 45 && dias <= 630 && dias % 45 == 0;
+    }
+    public final void modificarDatos(String nombre, String responsable, int diasPermanencia) {
+        if (nombre == null || nombre.isBlank()) {
             throw new IllegalArgumentException("El nombre no puede estar vacio");
         }
-        if(responsable==null||responsable.isBlank()){
+        if (responsable == null || responsable.isBlank()) {
             throw new IllegalArgumentException("El nombre del responsable no puede estar vacio");
         }
-        if(diasPermanencia<1||diasPermanencia>269){
-            throw new IllegalArgumentException("No cumple los criterios de dias de permanencia");
+        if (!diasValidos(diasPermanencia)) {
+            throw new IllegalArgumentException("Los días de permanencia deben ser un múltiplo de 45 entre 45 y 630");
         }
-        this.nombre=nombre;
-        this.responsable=responsable;
-        this.diasPermanencia=diasPermanencia;
+        this.nombre = nombre;
+        this.responsable = responsable;
+        this.diasPermanencia = diasPermanencia;
     }
     public String getNombre() {
         return nombre;
@@ -111,6 +123,26 @@ public class Poblaciones {
         }
         e.modificarDatos(codigoNuevo, fecha, peso, temperatura, observaciones, cromosomas);
         return true;
+    }
+
+    /** Devuelve una copia de la lista ordenada según el criterio.
+     * La lista original no cambia.
+     * @param criterio
+     * @return
+     */
+    public ArrayList<Ratones> ratonesOrdenados(int criterio) {
+        ArrayList<Ratones> copia = new ArrayList<>(ratones);
+        Comparator<Ratones> porReferencia = Comparator.comparing(Ratones::getCodigoReferencia);
+        if (criterio == 1) {
+            copia.sort(porReferencia);
+        } else if (criterio == 2) {
+            copia.sort(Comparator.comparing(Ratones::getFechaNacimiento).thenComparing(porReferencia));
+        } else if (criterio == 3) {
+            copia.sort(Comparator.comparingInt(Ratones::getPesoEnGramos).reversed().thenComparing(porReferencia));
+        } else {
+            throw new IllegalArgumentException("Criterio de ordenación inválido: " + criterio);
+        }
+        return copia;
     }
 
     /**

@@ -1,7 +1,4 @@
 package Practica;
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.time.LocalDate;
 
 public class Menu {
 
@@ -17,6 +14,9 @@ public class Menu {
         System.out.println("7. Consultar ratón");
         System.out.println("8. Guardar");
         System.out.println("9. Guardar como");
+        System.out.println("10. Modificar datos de la población");
+        System.out.println("11. Configurar escenario virtual");
+        System.out.println("12. Simular");
         System.out.print("Seleccione una opción: ");
     }
 

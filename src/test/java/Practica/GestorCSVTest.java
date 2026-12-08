@@ -190,4 +190,18 @@ class GestorCSVTest {
         assertNotNull(activa.buscarRatones("R1"));
     }
 
+    @Test
+    void csvDeEntrega1ConDiasIncompatiblesPideCorreccion() throws IOException {
+        escribir(CABECERA + "\nPOBLACION;Pob;Ana;34;;;;;;;;;\n"
+                + "RATON;;;;R1;2026-01-01;20;MACHO;37;;false;;true\n");
+        DiasIncompatiblesException e = assertThrows(DiasIncompatiblesException.class,
+                () -> GestorCSV.cargar(archivo.toString()));
+        assertEquals(34, e.getDiasArchivo());
+
+        Poblaciones cargada = GestorCSV.cargar(archivo.toString(), 90);   // días corregidos
+        assertEquals(90, cargada.getDiasPermanencia());
+        assertEquals(1, cargada.getRatones().size());                     // no se pierden ratones
+        assertTrue(Files.readString(archivo, StandardCharsets.UTF_8).contains("POBLACION;Pob;Ana;34;"));  // archivo sin tocar
+    }
+
 }

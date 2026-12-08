@@ -67,7 +67,7 @@ public class Ratones {
      * @param cromosomas
      * Modfica los datos que hemos metido, seria como un Setter
      */
-    public void modificarDatos(String codigoReferencia, LocalDate fechaNacimiento, int pesoEnGramos,
+    public final void modificarDatos(String codigoReferencia, LocalDate fechaNacimiento, int pesoEnGramos,
                                float temperaturaCorporal, String observaciones, Cromosomas cromosomas){
         if (codigoReferencia==null||codigoReferencia.isBlank()){
             throw new IllegalArgumentException("No puede estar vacia");
